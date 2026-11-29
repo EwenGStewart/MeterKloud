@@ -12,9 +12,12 @@ namespace TestMeterLib
         {
             try
             {
-                _output.WriteLine(value);
+                _output.WriteLine(value ?? string.Empty);
             }
-            catch { }
+            catch (InvalidOperationException exception) when (exception.Message == "There is no currently active test.")
+            {
+                // Another parallel test can leave its Console.Out writer installed after it finishes.
+            }
         }
     }
 

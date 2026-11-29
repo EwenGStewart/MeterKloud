@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy · MeterKloud</title>
+<meta name="description" content="How MeterKloud collects, uses, stores and protects your electricity account and meter data.">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --background: #f8fafc;
+    --card: #ffffff;
+    --foreground: #0f172a;
+    --muted-foreground: #475569;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --tint: color-mix(in oklch, var(--primary) 8%, transparent);
+    --placeholder: #b45309;
+    --placeholder-bg: color-mix(in oklch, #f59e0b 16%, transparent);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --background: #0b1120;
+      --card: #111827;
+      --foreground: #e2e8f0;
+      --muted-foreground: #94a3b8;
+      --border: #1f2937;
+      --primary: #3b82f6;
+      --placeholder: #fbbf24;
+    }
+  }
+  :root[data-theme="dark"] {
+    --background: #0b1120;
+    --card: #111827;
+    --foreground: #e2e8f0;
+    --muted-foreground: #94a3b8;
+    --border: #1f2937;
+    --primary: #3b82f6;
+    --placeholder: #fbbf24;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font: 15px/1.65 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  header.bar {
+    border-bottom: 1px solid var(--border);
+    background: var(--card);
+  }
+  header.bar .inner {
+    max-width: 860px; margin: 0 auto; padding: 14px 16px;
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 600; font-size: 16px;
+  }
+  header.bar img { width: 28px; height: 28px; }
+  header.bar a { color: inherit; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+    padding: 28px clamp(18px, 4vw, 40px);
+  }
+  h1 { font-size: 28px; line-height: 1.25; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .meta { color: var(--muted-foreground); font-size: 13.5px; margin: 0 0 24px; font-variant-numeric: tabular-nums; }
+  h2 {
+    font-size: 18px; margin: 36px 0 10px; padding-top: 4px;
+    scroll-margin-top: 16px;
+  }
+  h2 .n { color: var(--primary); font-variant-numeric: tabular-nums; margin-right: 6px; }
+  h3 { font-size: 15px; margin: 20px 0 6px; }
+  p, li { color: var(--foreground); }
+  ul { padding-left: 22px; margin: 8px 0 14px; }
+  li { margin: 4px 0; }
+  a { color: var(--primary); }
+  .summary {
+    background: var(--tint);
+    border: 1px solid color-mix(in oklch, var(--primary) 25%, transparent);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 0 0 8px;
+  }
+  .summary h2 { margin-top: 0; }
+  .summary ul { margin-bottom: 0; }
+  nav.toc { border: 1px solid var(--border); border-radius: 10px; padding: 14px 20px; margin: 24px 0 8px; }
+  nav.toc strong { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted-foreground); }
+  nav.toc ol { columns: 2; column-gap: 32px; margin: 8px 0 0; padding-left: 20px; font-size: 14px; }
+  @media (max-width: 560px) { nav.toc ol { columns: 1; } }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted-foreground); font-weight: 600; }
+  .table-wrap { overflow-x: auto; }
+  .ph {
+    color: var(--placeholder);
+    background: var(--placeholder-bg);
+    border-radius: 4px;
+    padding: 0 4px;
+    font-weight: 500;
+  }
+  footer { color: var(--muted-foreground); font-size: 13px; text-align: center; margin-top: 24px; }
+  @media print {
+    body { background: #fff; }
+    .card { box-shadow: none; border: none; padding: 0; }
+    header.bar, nav.toc { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="inner">
+    <a href="/"><img src="/meterkloud.svg" alt="">MeterKloud</a>
+  </div>
+</header>
+
+<main>
+<article class="card">
+  <h1>Privacy Policy</h1>
+  <p class="meta">Effective 1 December 2026 · Version 1.0</p>
+
+  <p>This policy explains how Active Media Australia Pty Ltd (ABN 92 087 432 826), trading as MeterKloud
+  ("<strong>MeterKloud</strong>", "<strong>we</strong>", "<strong>us</strong>"), collects, uses, stores and protects your
+  personal information when you use the MeterKloud website and app (the "<strong>Service</strong>"). We handle personal
+  information in line with the <em>Privacy Act 1988</em> (Cth) and the Australian Privacy Principles (APPs).</p>
+
+  <section class="summary" aria-labelledby="summary">
+    <h2 id="summary">The short version</h2>
+    <ul>
+      <li>We only collect your electricity data <strong>after you consent</strong>, and you can withdraw that consent at any time.</li>
+      <li>We collect your address, billing, meter and meter-data information <strong>to analyse and optimise your electricity account</strong>.</li>
+      <li>We <strong>do not sell</strong> your data, and we do not give it to anyone else to use for their own purposes.</li>
+      <li>Your data is <strong>stored in Australia</strong> (Sydney).</li>
+    </ul>
+  </section>
+
+  <nav class="toc" aria-label="Contents">
+    <strong>Contents</strong>
+    <ol>
+      <li><a href="#consent">Your consent</a></li>
+      <li><a href="#openfeed">Data received through Openfeed</a></li>
+      <li><a href="#collect">Information we collect</a></li>
+      <li><a href="#how">How we collect it</a></li>
+      <li><a href="#use">How we use it</a></li>
+      <li><a href="#automated">Analysis and recommendations</a></li>
+      <li><a href="#sharing">Who we share it with</a></li>
+      <li><a href="#storage">Where it is stored</a></li>
+      <li><a href="#security">Security</a></li>
+      <li><a href="#retention">Keeping and deleting it</a></li>
+      <li><a href="#rights">Access and correction</a></li>
+      <li><a href="#marketing">Marketing</a></li>
+      <li><a href="#cookies">Cookies and browser storage</a></li>
+      <li><a href="#complaints">Complaints</a></li>
+      <li><a href="#changes">Changes to this policy</a></li>
+      <li><a href="#contact">Contact us</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="consent"><span class="n">1.</span>Your consent</h2>
+  <p>We collect and use your electricity account information only with your express consent. You give that consent when
+  you connect your retailer account, upload a bill or meter data file, or enter details about your site. Each time, we
+  tell you what we will collect and why.</p>
+  <p>You can withdraw your consent at any time. You can disconnect a retailer connection in the Service or in Openfeed,
+  delete a site, or ask us to close your account (see <a href="#retention">section 10</a>). Withdrawing consent stops future
+  collection. It does not affect our use of your information before you withdrew it.</p>
+
+  <h2 id="openfeed"><span class="n">2.</span>Data received through Openfeed</h2>
+  <p>You can connect your electricity retailer account to MeterKloud through <strong>Openfeed</strong>, a data-sharing
+  service provided by Biza Pty Ltd ("<strong>Biza</strong>"), an Accredited Data Recipient under the Consumer Data Right
+  (CDR). MeterKloud is not an Accredited Data Recipient. Information we receive through Openfeed reaches us outside the
+  CDR ecosystem, and we handle it under the Privacy Act and the APPs.</p>
+  <p>Where you use Openfeed, the relevant consent to collect data through the CDR framework is managed through Openfeed.
+  You may then be separately asked to authorise the disclosure of specified information to MeterKloud outside the CDR
+  ecosystem. MeterKloud does not rely on your continued use of the Service as consent for that disclosure. Before
+  information is disclosed to MeterKloud through this process, you will be provided with information about the
+  disclosure and asked to acknowledge this Privacy Policy.</p>
+  <p>We use information received through Openfeed only for the purposes you authorised (<a href="#use">section 5</a>).
+  We do not use it for an unrelated purpose unless you consent or the law requires or permits it. If you withdraw or
+  change your Openfeed authorisation, we stop collecting through it. We delete the information we received through it
+  within 30 days, unless you ask us to keep the site's history in your account or the law
+  requires us to keep it.</p>
+  <p>Openfeed's own handling of your data is covered by Biza's privacy policy and CDR policy, available at
+  <a href="https://openfeed.au">openfeed.au</a>.</p>
+
+  <h2 id="collect"><span class="n">3.</span>Information we collect</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Type</th><th>Examples</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Account details</strong></td><td>Your name and email address, and the sign-in provider you use (email, Google, GitHub or Microsoft).</td></tr>
+      <tr><td><strong>Address</strong></td><td>The supply address of each site you add, and its location on a map.</td></tr>
+      <tr><td><strong>Billing information</strong></td><td>Your retailer, account and plan; plan rates and charges; bills and invoices; billing transactions and account balance; any concessions recorded on the account.</td></tr>
+      <tr><td><strong>Meter information</strong></td><td>National Meter Identifier (NMI), meter serial numbers and registers, meter type and read type, network and jurisdiction, and controlled-load and generation flags.</td></tr>
+      <tr><td><strong>Meter data</strong></td><td>Interval and daily electricity readings (imported and exported energy) and details of solar, batteries and other distributed energy resources at the site.</td></tr>
+      <tr><td><strong>Technical information</strong></td><td>Sign-in session data, IP address and basic server logs needed to run and secure the Service.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>We do not ask for or keep your retailer login credentials. We do not collect bank or card details. We do not
+  intentionally collect sensitive information (such as health information). If sensitive information can be inferred
+  from your data, for example a concession type, we do not use or disclose it except to analyse your account as you asked,
+  or where the law permits.</p>
+
+  <h2 id="how"><span class="n">4.</span>How we collect it</h2>
+  <ul>
+    <li><strong>From you</strong>, when you create an account, add a site, type in an address, or upload a bill or meter data file.</li>
+    <li><strong>Through Openfeed</strong>, after you complete the Openfeed consent and disclosure process (<a href="#openfeed">section 2</a>).
+      Openfeed refreshes this data periodically while your authorisation is active.</li>
+    <li><strong>From public sources</strong> that are not about you personally, such as published network tariffs, retail
+      plans and wholesale electricity prices, which we combine with your data to analyse it.</li>
+  </ul>
+
+  <h2 id="use"><span class="n">5.</span>How we use it</h2>
+  <p>We collect your address, billing, meter and meter-data information for the purposes of analysing and optimising
+  your electricity account. This includes:</p>
+  <ul>
+    <li>showing your usage, generation, demand and costs over time;</li>
+    <li>checking your bills against your plan and network tariffs;</li>
+    <li>comparing your current plan with other available retail plans and tariffs, and estimating savings;</li>
+    <li>producing reports about your energy use;</li>
+    <li>running, maintaining, securing and supporting the Service; and</li>
+    <li>meeting our legal obligations.</li>
+  </ul>
+  <p>We may produce de-identified, aggregated statistics, for example to improve how we model tariffs. These cannot
+  reasonably identify you or your site.</p>
+
+  <h2 id="automated"><span class="n">6.</span>Analysis and recommendations</h2>
+  <p>The Service uses automated calculations to estimate bills and compare plans. When you upload a bill, it uses an
+  AI model to read the bill. Results are estimates to help you decide. We do not change your plan, switch your retailer
+  or make any decision about your account for you.</p>
+
+  <h2 id="sharing"><span class="n">7.</span>Who we share it with</h2>
+  <p><strong>We do not sell, rent or trade your personal information, and we do not provide it to any other party for
+  their own use.</strong> We do not share it with retailers, brokers or advertisers.</p>
+  <p>To run the Service we use a small number of service providers. They handle data only on our behalf and under
+  contract, and may not use it for their own purposes:</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Provider</th><th>What they do</th><th>What they receive</th><th>Location</th></tr></thead>
+    <tbody>
+      <tr><td>Supabase</td><td>Database, file storage, sign-in and server functions</td><td>All the information in <a href="#collect">section 3</a></td><td>Australia (Sydney)</td></tr>
+      <tr><td>Google (Maps Platform)</td><td>Address search and site map image</td><td>The address text you type and the site's location only</td><td>United States and other countries</td></tr>
+      <tr><td>Anthropic</td><td>Reading bills you upload</td><td>Only the bill files you choose to upload</td><td>United States</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Data you share through Openfeed is not sent to Google or Anthropic, except an address you choose to look up.
+  Anthropic does not use the bills we send it to train its models.</p>
+  <p>We may also disclose personal information where the law requires it, or to an entity that acquires our business,
+  which must handle it under this policy. If we did, we would tell you first.</p>
+
+  <h3>Overseas disclosure</h3>
+  <p>Apart from the address lookups and bill reading described above, we do not disclose your personal information to
+  anyone outside Australia. Where we use an overseas provider, we take reasonable steps under APP 8 to make sure it
+  handles your information consistently with the APPs.</p>
+
+  <h2 id="storage"><span class="n">8.</span>Where it is stored</h2>
+  <p>Your personal information is stored in Australia, in Supabase's Sydney region (AWS <code>ap-southeast-2</code>),
+  including backups.</p>
+
+  <h2 id="security"><span class="n">9.</span>Security</h2>
+  <p>We take reasonable steps to protect your information from misuse, interference, loss, and unauthorised access,
+  change or disclosure, including:</p>
+  <ul>
+    <li>encryption in transit (TLS) and at rest;</li>
+    <li>row-level access rules, so that each account can read only its own sites and data;</li>
+    <li>access to production systems limited to authorised staff, with multi-factor authentication; and</li>
+    <li>no storage of retailer login credentials.</li>
+  </ul>
+  <p>These measures also apply to information we receive through Openfeed. If a data breach is likely to cause you
+  serious harm, we will notify you and the Office of the Australian Information Commissioner (OAIC) under the
+  Notifiable Data Breaches scheme.</p>
+
+  <h2 id="retention"><span class="n">10.</span>Keeping and deleting it</h2>
+  <p>We keep your information while your account is open and for as long as we need it for the purposes in
+  <a href="#use">section 5</a>. You can delete a site, and its data, at any time. If you close your account we delete
+  or de-identify your personal information within 30 days, except where the law requires us to
+  keep it. Backups are overwritten within 30 days after that.</p>
+
+  <h2 id="rights"><span class="n">11.</span>Access and correction</h2>
+  <p>You can see most of your information in the Service and download your meter data. You can ask us for a copy of the
+  personal information we hold about you, or to correct it, by contacting us (<a href="#contact">section 16</a>). We will
+  respond within 30 days. If we refuse a request, we will tell you why in writing and how to complain.</p>
+
+  <h2 id="marketing"><span class="n">12.</span>Marketing</h2>
+  <p>We may email you about the Service, such as new features or a better plan we found for your site. Every marketing
+  email has an unsubscribe link. We never use your data to market third-party products and never pass it to anyone
+  for their marketing.</p>
+
+  <h2 id="cookies"><span class="n">13.</span>Cookies and browser storage</h2>
+  <p>We use your browser's storage only to keep you signed in and to remember settings such as light or dark theme. We
+  do not use advertising or third-party tracking cookies.</p>
+
+  <h2 id="complaints"><span class="n">14.</span>Complaints</h2>
+  <p>If you think we have mishandled your personal information, please contact us first (<a href="#contact">section 16</a>).
+  We will acknowledge your complaint within 7 days and aim to resolve it within 30 days.</p>
+  <p>If you are not satisfied with our response, you can complain to the Office of the Australian Information
+  Commissioner: <a href="https://www.oaic.gov.au">www.oaic.gov.au</a>, phone 1300 363 992.</p>
+
+  <h2 id="changes"><span class="n">15.</span>Changes to this policy</h2>
+  <p>We may update this policy from time to time. We will post the new version here with its effective date. If a
+  change materially affects how we use information you have already given us, we will tell you before it takes
+  effect, and ask for your consent where the law requires it.</p>
+
+  <h2 id="contact"><span class="n">16.</span>Contact us</h2>
+  <p>Privacy Officer, Active Media Australia Pty Ltd<br>
+  Email: <a href="mailto:Contact@meterkloud.com">Contact@meterkloud.com</a></p>
+</article>
+<footer>© 2026 Active Media Australia Pty Ltd · ABN 92 087 432 826</footer>
+</main>
+</body>
+</html>
