@@ -15,14 +15,28 @@ namespace MeterKloud
         public async Task InitializeAsync()
         {
             await WaitForReference();
-            await _accessorJsRef.Value.InvokeVoidAsync("initialize");
+            await InvokeVoidAsync("initialize");
         }
 
         private async Task WaitForReference()
         {
             if (_accessorJsRef.IsValueCreated is false)
             {
-                _accessorJsRef = new(await _jsRuntime.InvokeAsync<IJSObjectReference>("import", "/js/IndexedDbAccessor.js"));
+                IJSObjectReference module;
+                try
+                {
+                    module = await _jsRuntime.InvokeAsync<IJSObjectReference>("import", "/js/IndexedDbAccessor.js");
+                }
+                catch (JSDisconnectedException exception)
+                {
+                    throw new InvalidOperationException("Unable to load the IndexedDB JavaScript module because the browser connection was lost.", exception);
+                }
+                catch (JSException exception)
+                {
+                    throw new InvalidOperationException("Unable to load the IndexedDB JavaScript module.", exception);
+                }
+
+                _accessorJsRef = new(module);
             }
         }
         
@@ -40,15 +54,13 @@ namespace MeterKloud
         public async Task<T> GetValueAsync<T>(string collectionName, string id)
         {
             await WaitForReference();
-            var result = await _accessorJsRef.Value.InvokeAsync<T>("get", collectionName, id);
-
-            return result;
+            return await InvokeAsync<T>("get", collectionName, id);
         }
 
         public async Task SetValueAsync<T>(string collectionName, T value)
         {
             await WaitForReference();
-            await _accessorJsRef.Value.InvokeVoidAsync("set", collectionName, value);
+            await InvokeVoidAsync("set", collectionName, value);
         }
 
 
@@ -56,25 +68,53 @@ namespace MeterKloud
         public async Task<List<T>> GetAllValuesAsync<T>(string collectionName)
         {
             await WaitForReference();
-            var result = await _accessorJsRef.Value.InvokeAsync<List<T>>("getAll", collectionName);
-
-            return result;
+            return await InvokeAsync<List<T>>("getAll", collectionName);
         }
 
         // get range 
         public async Task<List<T>> GetRangeAsync<T>(string collectionName, string fromId, string toId)
         {
             await WaitForReference();
-            var result = await _accessorJsRef.Value.InvokeAsync<List<T>>("getRange", collectionName, fromId, toId);
-
-            return result;
+            return await InvokeAsync<List<T>>("getRange", collectionName, fromId, toId);
         }
 
         // remove 
         public async Task RemoveValueAsync(string collectionName, string id)
         {
             await WaitForReference();
-            await _accessorJsRef.Value.InvokeVoidAsync("remove", collectionName, id);
+            await InvokeVoidAsync("remove", collectionName, id);
+        }
+
+        private async ValueTask<T> InvokeAsync<T>(string identifier, params object?[] arguments)
+        {
+            try
+            {
+                return await _accessorJsRef.Value.InvokeAsync<T>(identifier, arguments);
+            }
+            catch (JSDisconnectedException exception)
+            {
+                throw new InvalidOperationException($"Unable to invoke IndexedDB operation '{identifier}' because the browser connection was lost.", exception);
+            }
+            catch (JSException exception)
+            {
+                throw new InvalidOperationException($"IndexedDB operation '{identifier}' failed.", exception);
+            }
+        }
+
+        private async ValueTask InvokeVoidAsync(string identifier, params object?[] arguments)
+        {
+            try
+            {
+                await _accessorJsRef.Value.InvokeVoidAsync(identifier, arguments);
+            }
+            catch (JSDisconnectedException exception)
+            {
+                throw new InvalidOperationException($"Unable to invoke IndexedDB operation '{identifier}' because the browser connection was lost.", exception);
+            }
+            catch (JSException exception)
+            {
+                throw new InvalidOperationException($"IndexedDB operation '{identifier}' failed.", exception);
+            }
         }
 
 

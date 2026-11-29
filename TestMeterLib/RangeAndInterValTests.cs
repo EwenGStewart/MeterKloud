@@ -4,7 +4,7 @@ using MeterDataLib.Query;
 namespace TestMeterLib
 {
 
-    public class RangeAndInterValTests(ITestOutputHelper Output)
+    public class RangeAndInterValTests
     {
 
 

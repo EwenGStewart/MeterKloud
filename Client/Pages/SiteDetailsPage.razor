@@ -31,8 +31,8 @@
                           Variant="Variant.Outlined" ShrinkLabel MaxLength="50" Required="true"> </MudTextField>
 
             <MudTextField T=String Label="Address" @bind-Value="Data.Address" Margin="Margin.Dense" Class="" Style=""
-                          Variant="Variant.Outlined" ShrinkLabel MaxLength="1200" Required="false" MaxLines="3" Lines="1" AutoGrow
-            
+                          Variant="Variant.Outlined" ShrinkLabel MaxLength="1200" Required="false" MaxLines="3" Lines="1" Sizing="InputSizing.Auto"
+
             > </MudTextField>
             <MudStack Row StretchItems="StretchItems.Start" 
                     Spacing="3" 
@@ -155,9 +155,9 @@
 
     }
 
-    public async void Save()
+    public async Task Save()
     {
-        await form.Validate();
+        await form.ValidateAsync();
         if (form.IsValid)
         {
             if (_site != null)
