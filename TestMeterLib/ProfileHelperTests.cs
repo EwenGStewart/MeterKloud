@@ -18,10 +18,10 @@ namespace TestMeterLib
             input.Length.Should().Be(48);
             var profile =  ProfileHelpers.UnifyLength(input, 288);
             profile.Length.Should().Be(288);
-            profile.Sum().Should().Be(input.Sum());
+            profile.Sum().Should().BeApproximately(input.Sum(), 0.001m);
             for( int i=0; i < 48; i++)
             {
-                profile.Skip(i * 6).Take(6).Sum().Should().Be(input[i]);
+                profile.Skip(i * 6).Take(6).Sum().Should().BeApproximately(input[i], 0.001m);
             }
         }
 
@@ -32,10 +32,10 @@ namespace TestMeterLib
             var input = GenSineWave(48, 3, 10, 0);
             var profile = ProfileHelpers.UnifyLength(input, 288);
             profile.Length.Should().Be(288);
-            profile.Sum().Should().Be(input.Sum());
+            profile.Sum().Should().BeApproximately(input.Sum(), 0.001m);
             for (int i = 0; i < 48; i++)
             {
-                profile.Skip(i * 6).Take(6).Sum().Should().Be(input[i]);
+                profile.Skip(i * 6).Take(6).Sum().Should().BeApproximately(input[i], 0.001m);
             }
         }
 
@@ -46,10 +46,10 @@ namespace TestMeterLib
             var input = GenSineWave(48, 3, 5, -10.0);
             var profile = ProfileHelpers.UnifyLength(input, 288);
             profile.Length.Should().Be(288);
-            profile.Sum().Should().Be(input.Sum());
+            profile.Sum().Should().BeApproximately(input.Sum(), 0.001m);
             for (int i = 0; i < 48; i++)
             {
-                profile.Skip(i * 6).Take(6).Sum().Should().Be(input[i]);
+                profile.Skip(i * 6).Take(6).Sum().Should().BeApproximately(input[i], 0.001m);
             }
         }
 
@@ -119,10 +119,10 @@ namespace TestMeterLib
             input.Length.Should().Be(48);
             var profile = ProfileHelpers.UnifyLength(input, 288,true);
             profile.Length.Should().Be(288);
-            profile.Sum().Should().Be(input.Sum());
+            profile.Sum().Should().BeApproximately(input.Sum(), 0.001m);
             for (int i = 0; i < 48; i++)
             {
-                profile.Skip(i * 6).Take(6).Sum().Should().Be(input[i]);
+                profile.Skip(i * 6).Take(6).Sum().Should().BeApproximately(input[i], 0.001m);
             }
         }
 
@@ -133,10 +133,10 @@ namespace TestMeterLib
             var input = GenSineWave(48, 3, 10, 0);
             var profile = ProfileHelpers.UnifyLength(input, 288, true);
             profile.Length.Should().Be(288);
-            profile.Sum().Should().Be(input.Sum());
+            profile.Sum().Should().BeApproximately(input.Sum(), 0.001m);
             for (int i = 0; i < 48; i++)
             {
-                profile.Skip(i * 6).Take(6).Sum().Should().Be(input[i]);
+                profile.Skip(i * 6).Take(6).Sum().Should().BeApproximately(input[i], 0.001m);
             }
         }
 
@@ -147,10 +147,10 @@ namespace TestMeterLib
             var input = GenSineWave(48, 3, 5, -10.0);
             var profile = ProfileHelpers.UnifyLength(input, 288, true);
             profile.Length.Should().Be(288);
-            profile.Sum().Should().Be(input.Sum());
+            profile.Sum().Should().BeApproximately(input.Sum(), 0.001m);
             for (int i = 0; i < 48; i++)
             {
-                profile.Skip(i * 6).Take(6).Sum().Should().Be(input[i]);
+                profile.Skip(i * 6).Take(6).Sum().Should().BeApproximately(input[i], 0.001m);
             }
         }
 

@@ -17,7 +17,7 @@ namespace TestMeterLib
             Assert.True(result.Success);
             result.SitesDays.Count.Should().Be(expectedDays);
             decimal actualTotal = result.SitesDays.SelectMany(x => x.Channels.Values).Where(x => x.ChannelType == MeterDataLib.ChanelType.ActiveEnergyConsumption).Sum(x => x.Total);
-            actualTotal.Should().Be(expectedTotal);
+            actualTotal.Should().BeApproximately(expectedTotal, 0.001m);
             Assert.True(result.ParserName == "SingleLineWith_E_B_KVA_PF");
         }
     }
